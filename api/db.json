@@ -1,0 +1,61 @@
+{
+  "spaceships": [
+    {
+      "id": "1",
+      "type": "fighter",
+      "health": 100,
+      "activeShields": true,
+      "activeWeapons": true
+    },
+    {
+      "id": "2",
+      "type": "bomber",
+      "health": 100,
+      "activeShields": true,
+      "activeWeapons": true
+    }
+  ],
+  "pilots": [
+    {
+      "id": "1",
+      "firstName": "Lee",
+      "lastName": "Adama",
+      "active": true,
+      "description": "Doświadczony pilot z doświadczeniem politycznym.",
+      "imageUrl": "/api/adama.png",
+      "spaceshipId": "1"
+    },
+    {
+      "id": "2",
+      "firstName": "Kara",
+      "lastName": "Thrace",
+      "active": true,
+      "description": "Utalentowana pilotka Vipera o buntowniczym charakterze.",
+      "imageUrl": "/api/thrace.png",
+      "spaceshipId": ""
+    },
+    {
+      "id": "3",
+      "firstName": "Karl",
+      "lastName": "Agathon",
+      "active": true,
+      "description": "Były dowódca Grupy Powietrznej (CAG) Galactica.",
+      "imageUrl": "/api/agathon.png",
+      "spaceshipId": ""
+    }
+  ],
+  "forbidden-names": [
+    {
+      "id": "1",
+      "name": "Maruda"
+    },
+    {
+      "id": "2",
+      "name": "Ciamajda"
+    },
+    {
+      "id": "3",
+      "name": "Gapcio"
+    }
+  ]
+}
