@@ -1,0 +1,19 @@
+.status {
+  text-transform: uppercase;
+  font-size: 75%;
+  padding: 2px 4px;
+  background-color: darkgrey;
+  text-align: center;
+
+  &.red {
+    background-color: darkred;
+  }
+
+  &.green {
+    background-color: darkgreen;
+  }
+
+  &.orange {
+    background-color: darkorange;
+  }
+}

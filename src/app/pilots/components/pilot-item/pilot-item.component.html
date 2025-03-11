@@ -1,0 +1,18 @@
+<div class="center">
+  <img [src]="pilotImageUrl" class="thumbnail" [class.grayscale]="!pilot.attrs.active">
+  <div>
+    <span (click)="toggleActive()" class="status pointer" [class.green]="pilot.attrs.active">
+      {{ pilot.attrs.active ? 'Aktywny' : 'Nieaktywny' }}
+    </span>
+    <button (click)="callDelete()">✗</button>
+  </div>
+</div>
+<div>
+  <strong>{{pilot.fullName}}</strong>
+  <p>
+    {{ pilot.attrs.description || 'Brak informacji.' }}
+    @if (pilot.attrs.infoUrl) {
+      <a [href]="pilot.attrs.infoUrl" target="_blank">(więcej)</a>
+    }
+  </p>
+</div>

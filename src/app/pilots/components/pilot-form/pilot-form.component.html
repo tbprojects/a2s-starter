@@ -1,0 +1,37 @@
+<div class="card">
+  <strong>Zarządzaj pilotem</strong>
+
+  <form [formRoot]="form">
+    <div class="form-field">
+      <label>Imię:</label>
+      <input type="text" [formField]="form.firstName">
+    </div>
+
+    <div class="form-field">
+      <label>Nazwisko:</label>
+      <input type="text" [formField]="form.lastName">
+    </div>
+
+    <div class="form-field">
+      <label>Link do informacji:</label>
+      <input type="text" [formField]="form.infoUrl">
+    </div>
+
+    <div class="form-field">
+      <label>Link do zdjęcia:</label>
+      <input type="text" [formField]="form.imageUrl">
+    </div>
+
+    <div class="form-field">
+      <label>Opis:</label>
+      <textarea [formField]="form.description"></textarea>
+    </div>
+
+    <div class="form-field">
+      <label><input type="checkbox" [formField]="form.active"> Aktywny</label>
+    </div>
+
+    <button type="submit">Zapisz</button>
+    <button type="button" (click)="close()">Anuluj</button>
+  </form>
+</div>

@@ -1,1 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+
+@use "toastify-js/src/toastify";
+
+@use "scss/forms";
+@use "scss/hyperlinks";
+@use "scss/images";
+@use "scss/selectable";
+@use "scss/statuses";
+@use "scss/layout";
+@use "scss/nav";
+@use "scss/toasts";
+
+* {
+  font-family: Arial, serif;
+}
+
+body {
+  margin: 0;
+  color: #FFF;
+  background-color: #333;
+}

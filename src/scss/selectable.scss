@@ -1,0 +1,12 @@
+[selectable] {
+  border: 2px solid transparent;
+  user-select: none;
+
+  &:not(.selected):hover {
+    border-color: orange;
+  }
+
+  &.selected {
+    border-color: orangered;
+  }
+}

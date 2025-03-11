@@ -1,0 +1,15 @@
+@use "mixins";
+
+img {
+  @include mixins.clipped-corners();
+
+  max-width: 100%;
+
+  &.thumbnail {
+    max-width: 120px;
+  }
+
+  &.grayscale {
+    filter: grayscale(100%);
+  }
+}

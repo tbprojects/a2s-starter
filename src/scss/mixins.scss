@@ -1,0 +1,28 @@
+@mixin clipped-corners($radius: 20px) {
+  clip-path: polygon(
+      0 $radius, $radius 0,
+      calc(100% - $radius) 0,
+      100% $radius,
+      100% calc(100% - $radius),
+      calc(100% - $radius) 100%,
+      $radius 100%,
+      0 calc(100% - $radius)
+  );
+}
+
+@mixin locked($message) {
+  position: relative;
+
+  &::after {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: $message;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+}

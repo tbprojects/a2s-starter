@@ -1,0 +1,14 @@
+nav {
+  text-align: center;
+  background-color: lightgray;
+}
+
+nav a {
+  display: inline-block;
+  color: black;
+  padding: 8px;
+
+  &.active {
+    background-color: darkgray;
+  }
+}

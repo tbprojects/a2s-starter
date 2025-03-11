@@ -1,0 +1,16 @@
+<div class="header">
+  <h2>Piloci ({{ pilotsCount | async }})</h2>
+  <button (click)="createPilot()">Utwórz pilota</button>
+</div>
+
+<div class="list">
+  @for (pilot of pilots | async; track pilot.id) {
+    <app-pilot-item
+      selectable
+      [pilot]="pilot"
+      (change)="updatePilot(pilot, $event)"
+      (delete)="deletePilot(pilot)" class="card"
+      >
+    </app-pilot-item>
+  }
+</div>

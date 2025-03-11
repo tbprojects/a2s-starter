@@ -1,0 +1,24 @@
+@use "mixins";
+
+.toastify {
+  @include mixins.clipped-corners(10px);
+
+  &.info {
+    background: linear-gradient(135deg, limegreen, darkgreen);
+  }
+
+  &.error {
+    background: linear-gradient(135deg, red, darkred);
+  }
+
+  &.confirm {
+    background: linear-gradient(135deg, dodgerblue, royalblue);
+
+    div {
+      display: flex;
+      gap: 10px;
+    }
+  }
+}
+
+

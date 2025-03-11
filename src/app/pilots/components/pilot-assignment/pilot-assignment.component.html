@@ -1,0 +1,16 @@
+@if (pilot(); as p) {
+  <app-pilot-item [pilot]="p" class="readonly"></app-pilot-item>
+  <div class="arrow">→</div>
+}
+
+@if (spaceship(); as s) {
+  <app-spaceship-item [spaceship]="s" class="readonly"></app-spaceship-item>
+  @if (pilot()) {
+    <button type="button" (click)="assign()">Przypisz</button>
+  } @else if (s.pilots?.length) {
+    <button type="button" (click)="unassign()">Opuść</button>
+  }
+  <button type="button" (click)="deselectAll()">Anuluj</button>
+}
+
+

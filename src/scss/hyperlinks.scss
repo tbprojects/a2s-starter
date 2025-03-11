@@ -1,0 +1,8 @@
+a {
+  text-decoration: none;
+  color: darkorange;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

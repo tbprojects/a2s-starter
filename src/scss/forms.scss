@@ -1,0 +1,39 @@
+.form-field {
+  margin: 10px 0;
+
+  label {
+    display: block;
+  }
+
+  input, select, textarea {
+    &.ng-invalid.ng-touched {
+      border: 2px solid red;
+    }
+  }
+
+  &:not(.inline) input[type=text], textarea {
+    width: 100%;
+  }
+
+  &.inline label {
+    display: inline-block;
+    margin-right: 10px;
+  }
+
+  &.inline:not(:last-of-type) {
+    margin-right: 10px;
+  }
+
+  .error {
+    color: red;
+    font-size: 75%;
+  }
+}
+
+button {
+  cursor: pointer;
+
+  &.active {
+    background-color: darkgray;
+  }
+}

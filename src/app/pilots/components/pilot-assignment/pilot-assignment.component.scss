@@ -1,0 +1,19 @@
+:host(:not([hidden])) {
+  display: flex;
+}
+
+:host {
+  position: fixed;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  padding: 10px;
+  background-color: darkslategrey;
+}
+
+.arrow {
+  font-size: 64px;
+}
