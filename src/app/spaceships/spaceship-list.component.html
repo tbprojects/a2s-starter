@@ -3,7 +3,9 @@
 </div>
 
 <div class="list">
-  <app-spaceship-item class="card"/>
+  @for (spaceship of spaceships(); track spaceship.id) {
+    <app-spaceship-item [spaceship]="spaceship" class="card"/>
+  }
 </div>
 
 

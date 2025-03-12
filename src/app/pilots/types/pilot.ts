@@ -1,3 +1,5 @@
+import { Spaceship } from '../../spaceships/types/spaceship';
+
 export interface PilotAttrs {
   id: string;
   firstName: string;
@@ -7,7 +9,7 @@ export interface PilotAttrs {
   description: string;
   active: boolean;
   spaceshipId?: string;
-  spaceship?: Record<string, any>
+  spaceship?: Spaceship;
 }
 
 export class Pilot {

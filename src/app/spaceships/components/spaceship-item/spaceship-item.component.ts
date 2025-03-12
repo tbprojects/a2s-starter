@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { spaceships } from '../../../../../api/db.json';
+import { Component, input } from '@angular/core';
+import { Spaceship } from '../../types/spaceship';
 
 @Component({
   selector: 'app-spaceship-item',
@@ -8,7 +8,5 @@ import { spaceships } from '../../../../../api/db.json';
   styleUrl: './spaceship-item.component.scss'
 })
 export class SpaceshipItemComponent {
-  spaceship() {
-    return spaceships[0];
-  }
+  spaceship = input.required<Spaceship>();
 }
