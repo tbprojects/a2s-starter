@@ -1,0 +1,28 @@
+<strong>Produkcja statków</strong>
+
+<form [formRoot]="form">
+  <div class="form-field inline">
+    <label>Typ:</label>
+    @for (type of spaceshipTypes; track type) {
+      <label>
+        <input type="radio" [value]="type" [formField]="form.type">
+        {{ type }}
+      </label>
+    }
+    @for (error of form.type().errors(); track error.kind) {
+      <div class="error">{{ error.message }}</div>
+    }
+  </div>
+
+  <div class="form-field inline">
+    <label>Ilość:</label>
+    <input type="number" [formField]="form.count">
+    @for (error of form.count().errors(); track error.kind) {
+      <div class="error">{{ error.message }}</div>
+    }
+  </div>
+
+  <div class="center">
+    <button type="submit">Produkuj</button>
+  </div>
+</form>
