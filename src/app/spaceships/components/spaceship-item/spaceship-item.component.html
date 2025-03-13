@@ -1,5 +1,5 @@
 <div class="center">
-  <img src="/assets/unknown-spaceship.png" class="thumbnail">
+  <img [src]="spaceship().type | spaceshipImage" class="thumbnail">
   <div class="info">
     <div class="health">
       <div [style.width.%]="spaceship().health">
@@ -11,10 +11,10 @@
 <div>
   <strong>{{ spaceship().type }} #{{ spaceship().id }}</strong>
   <p>
-    @if (spaceship().type === 'Viper') {
+    @if (spaceship().type === SpaceshipType.Viper) {
       Posiada dwa niezawodne laserowe działa.
       <a href="https://en.battlestarwikiclone.org/wiki/Viper" target="_blank">(więcej)</a>
-    } @else if (spaceship().type === 'Raptor') {
+    } @else if (spaceship().type === SpaceshipType.Raptor) {
       Bierze udział w operacjach rozpoznawczych.
       <a href="https://en.battlestarwikiclone.org/wiki/Raptor" target="_blank">(więcej)</a>
     } @else {

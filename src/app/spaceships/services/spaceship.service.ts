@@ -5,9 +5,15 @@ import { copyWithUpdate } from '../../common/utils/copy-with.utils';
 
 @Service()
 export class SpaceshipService {
+  selectedSpaceshipId = signal<string>('');
+
   spaceships = signal<Spaceship[]>([]);
 
   spaceshipsCount = computed(() => this.spaceships().length);
+
+  selectSpaceshipById(id: string) {
+    this.selectedSpaceshipId.set(id);
+  }
 
   getSpaceships(): Spaceship[] {
     const loadedSpaceships = spaceships as Spaceship[];

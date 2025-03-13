@@ -3,10 +3,11 @@ import { SpaceshipItemComponent } from './components/spaceship-item/spaceship-it
 import { SpaceshipService } from './services/spaceship.service';
 import { Spaceship } from './types/spaceship';
 import { NotificationService } from '../common/services/notification.service';
+import { SpaceshipSelectableDirective } from './directives/spaceship-selectable.directive';
 
 @Component({
   selector: 'app-spaceship-list',
-  imports: [SpaceshipItemComponent],
+  imports: [SpaceshipItemComponent, SpaceshipSelectableDirective],
   templateUrl: './spaceship-list.component.html',
   styleUrl: './spaceship-list.component.scss'
 })

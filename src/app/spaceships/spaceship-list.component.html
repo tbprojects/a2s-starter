@@ -4,7 +4,7 @@
 
 <div class="list">
   @for (spaceship of spaceships(); track spaceship.id) {
-    <app-spaceship-item [spaceship]="spaceship" (change)="updateSpaceship(spaceship, $event)" class="card"/>
+    <app-spaceship-item selectable [spaceship]="spaceship" (change)="updateSpaceship(spaceship, $event)" class="card"/>
   }
 </div>
 
