@@ -23,19 +23,30 @@ export class SpaceshipListComponent implements OnInit {
 
   producing = signal<boolean>(false);
 
-  ngOnInit() {
-    this.service.getSpaceships();
+  async ngOnInit() {
+    await this.service.getSpaceships();
   }
 
-  updateSpaceship(spaceship: Spaceship, changes: Partial<Spaceship>) {
-    this.service.updateSpaceship(spaceship, changes);
+  async updateSpaceship(spaceship: Spaceship, changes: Partial<Spaceship>) {
+    await this.service.updateSpaceship(spaceship, changes);
     this.notificationService.info('Statek został zaktualizowany!');
   }
 
-  produceSpaceships(production: SpaceshipProduction) {
+  async produceSpaceships(production: SpaceshipProduction) {
     this.producing.set(true);
-    this.service.produceSpaceships(production)
-      .finally(() => this.producing.set(false))
-      .then(() => this.notificationService.info('Statki zostały wyprodukowane!'))
+    try {
+      await this.service.produceSpaceships(production);
+      this.notificationService.info('Statki zostały wyprodukowane!');
+    } finally {
+      this.producing.set(false)
+    }
+  }
+
+  async deleteSpaceship(spaceship: Spaceship) {
+    const confirmed = await this.notificationService.confirm('Czy na pewno chcesz usunąć statek?');
+    if (confirmed) {
+      await this.service.deleteSpaceship(spaceship.id);
+      this.notificationService.info('Statek został usunięty!');
+    }
   }
 }

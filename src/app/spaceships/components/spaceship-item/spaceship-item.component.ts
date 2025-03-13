@@ -13,6 +13,7 @@ export class SpaceshipItemComponent {
   SpaceshipType = SpaceshipType;
   spaceship = input.required<Spaceship>();
   change = output<Partial<Spaceship>>();
+  delete = output<void>();
 
   toggleShields() {
     this.change.emit({activeShields: !this.spaceship().activeShields})
@@ -20,5 +21,9 @@ export class SpaceshipItemComponent {
 
   toggleWeapons() {
     this.change.emit({activeWeapons: !this.spaceship().activeWeapons})
+  }
+
+  callDelete() {
+    this.delete.emit();
   }
 }
