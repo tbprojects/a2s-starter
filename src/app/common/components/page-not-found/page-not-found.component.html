@@ -1,0 +1,11 @@
+<div class="card">
+  <strong>Nie znaleziono strony</strong>
+  @if (redirectionCanceled()) {
+    <p>Przekierowanie zostało anulowane. Użyj linków w menu nawigacyjnym.</p>
+  } @else {
+    <p>
+      Zostaniesz przekierowany do hangaru za {{ countdown() }} sekund...
+      <button (click)="cancelRedirection()">Anuluj</button>
+    </p>
+  }
+</div>
