@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { SpaceshipItemComponent } from './components/spaceship-item/spaceship-item.component';
 import { SpaceshipService } from './services/spaceship.service';
 import { Spaceship } from './types/spaceship';
@@ -21,6 +21,8 @@ export class SpaceshipListComponent implements OnInit {
 
   spaceshipsCount = this.service.spaceshipsCount;
 
+  producing = signal<boolean>(false);
+
   ngOnInit() {
     this.service.getSpaceships();
   }
@@ -31,6 +33,9 @@ export class SpaceshipListComponent implements OnInit {
   }
 
   produceSpaceships(production: SpaceshipProduction) {
-    console.log(production);
+    this.producing.set(true);
+    this.service.produceSpaceships(production)
+      .finally(() => this.producing.set(false))
+      .then(() => this.notificationService.info('Statki zostały wyprodukowane!'))
   }
 }
