@@ -21,10 +21,10 @@
       Brak informacji.
     }
   </p>
-  <div class="status"  [class.green]="spaceship().activeShields">
+  <div (click)="toggleShields()" class="status pointer"  [class.green]="spaceship().activeShields">
     Tarcze {{ spaceship().activeShields ? 'Aktywne' : 'Nieaktywne' }}
   </div>
-  <div class="status" [class.green]="spaceship().activeWeapons">
+  <div (click)="toggleWeapons()" class="status pointer" [class.green]="spaceship().activeWeapons">
     Uzbrojenie {{ spaceship().activeWeapons ? 'Aktywne' : 'Nieaktywne' }}
   </div>
 </div>

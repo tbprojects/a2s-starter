@@ -1,6 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { SpaceshipItemComponent } from './components/spaceship-item/spaceship-item.component';
 import { SpaceshipService } from './services/spaceship.service';
+import { Spaceship } from './types/spaceship';
+import { NotificationService } from '../common/services/notification.service';
 
 @Component({
   selector: 'app-spaceship-list',
@@ -10,6 +12,7 @@ import { SpaceshipService } from './services/spaceship.service';
 })
 export class SpaceshipListComponent implements OnInit {
   private service = inject(SpaceshipService);
+  private notificationService = inject(NotificationService);
 
   spaceships = this.service.spaceships;
 
@@ -17,5 +20,10 @@ export class SpaceshipListComponent implements OnInit {
 
   ngOnInit() {
     this.service.getSpaceships();
+  }
+
+  updateSpaceship(spaceship: Spaceship, changes: Partial<Spaceship>) {
+    this.service.updateSpaceship(spaceship, changes);
+    this.notificationService.info('Statek został zaktualizowany!');
   }
 }
