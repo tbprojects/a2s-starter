@@ -1,9 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, linkedSignal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { NotificationService } from '../../../common/services/notification.service';
 import { PilotService } from '../../services/pilot.service';
-import { PilotAttrs } from '../../types/pilot';
+import { Pilot, PilotAttrs } from '../../types/pilot';
+import { map, of, switchMap } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-pilot-form',
@@ -15,16 +17,16 @@ export class PilotFormComponent {
   private router = inject(Router);
   private service = inject(PilotService);
   private notificationService = inject(NotificationService);
+  private route = inject(ActivatedRoute);
 
-  pilotModel = signal<PilotAttrs>({
-    id: '',
-    firstName: '',
-    lastName: '',
-    infoUrl: '',
-    imageUrl: '',
-    description: '',
-    active: true
-  });
+  pilot = toSignal(
+    this.route.params.pipe(
+      map((params) => params['id']),
+      switchMap((id) => id === 'new' ? of(new Pilot()) : this.service.getPilot(id))
+    )
+  , {initialValue: new Pilot()});
+
+  pilotModel = linkedSignal<PilotAttrs>(() => this.pilot().attrs);
 
   form = form(this.pilotModel, (fieldPath) => {
     required(fieldPath.firstName, { message: 'Imię jest wymagane' });

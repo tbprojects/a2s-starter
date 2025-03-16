@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { SpaceshipListComponent } from './spaceships/spaceship-list.component';
 import { PilotListComponent } from './pilots/pilot-list.component';
 import { PageNotFoundComponent } from './common/components/page-not-found/page-not-found.component';
+import { PilotFormComponent } from './pilots/components/pilot-form/pilot-form.component';
 
 function withTitle(pageTitle: string) {
   return `Angular Starter | ${pageTitle}`;
@@ -21,7 +22,10 @@ export const routes: Routes = [
   {
     path: 'pilots',
     component: PilotListComponent,
-    title: withTitle('Piloci')
+    title: withTitle('Piloci'),
+    children: [
+      {path: ':id/form', component: PilotFormComponent},
+    ],
   },
   {
     path: '**',

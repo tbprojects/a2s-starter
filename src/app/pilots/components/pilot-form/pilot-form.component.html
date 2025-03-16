@@ -1,5 +1,9 @@
 <div class="card">
-  <strong>Zarządzaj pilotem</strong>
+  <strong>
+    @if (pilot(); as p) {
+      {{ p.id ? `Edytuj pilota ${p.fullName}` : 'Dodaj pilota' }}
+    }
+  </strong>
 
   <form [formRoot]="form">
     <div class="form-field">

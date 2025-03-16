@@ -6,10 +6,11 @@ import { Pilot, PilotAttrs } from './types/pilot';
 import { NotificationService } from '../common/services/notification.service';
 import { filter, switchMap } from 'rxjs';
 import { PilotSelectableDirective } from './directives/pilot-selectable.directive';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-pilot-list',
-  imports: [PilotItemComponent, PilotSelectableDirective, AsyncPipe],
+  imports: [PilotItemComponent, PilotSelectableDirective, AsyncPipe, RouterOutlet, RouterLink],
   templateUrl: './pilot-list.component.html',
   styleUrl: './pilot-list.component.scss'
 })
