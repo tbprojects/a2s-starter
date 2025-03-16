@@ -1,0 +1,10 @@
+<div class="card">
+  <strong>
+    Informacje o {{ pilot().fullName }}
+    <button type="button" routerLink="/pilots">Zamknij</button>
+  </strong>
+
+  <div>
+    <iframe [src]="infoUrl()"></iframe>
+  </div>
+</div>

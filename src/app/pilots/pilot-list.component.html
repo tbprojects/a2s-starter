@@ -17,7 +17,8 @@
         (change)="updatePilot(pilot, $event)"
         (delete)="deletePilot(pilot)" class="card"
         >
-            <button [routerLink]="[pilot.id, 'form']">Edytuj</button>
+          <button [routerLink]="[pilot.id, 'form']">Edytuj</button>
+          <button [routerLink]="[pilot.id, 'info']">Informacje</button>
       </app-pilot-item>
     }
   </div>
