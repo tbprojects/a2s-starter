@@ -15,6 +15,10 @@ export class SpaceshipService {
 
   spaceshipsCount = computed(() => this.spaceships().length);
 
+  selectedSpaceship = computed(() =>
+    this.spaceships().find(spaceship => spaceship.id === this.selectedSpaceshipId()) ?? null
+  );
+
   selectSpaceshipById(id: string) {
     this.selectedSpaceshipId.set(id);
   }

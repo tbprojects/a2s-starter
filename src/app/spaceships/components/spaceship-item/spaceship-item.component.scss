@@ -18,3 +18,15 @@
     background-color: darkgreen;
   }
 }
+
+.pilots {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+
+  div {
+    max-width: 66px;
+    font-size: 70%;
+    text-align: center;
+  }
+}

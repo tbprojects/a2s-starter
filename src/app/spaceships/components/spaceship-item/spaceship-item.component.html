@@ -28,4 +28,14 @@
   <div (click)="toggleWeapons()" class="status pointer" [class.green]="spaceship().activeWeapons">
     Uzbrojenie {{ spaceship().activeWeapons ? 'Aktywne' : 'Nieaktywne' }}
   </div>
+
+  <div class="pilots">
+    @for (pilot of spaceship().pilots ?? []; track pilot.id) {
+      <div>
+        @let imageUrl = pilot.imageUrl || '/assets/unknown-pilot.png';
+        <img [src]="imageUrl">
+        <span>{{ pilot.firstName }} {{ pilot.lastName }}</span>
+      </div>
+    }
+  </div>
 </div>

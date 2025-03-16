@@ -1,23 +1,22 @@
 import { Component, computed, inject } from '@angular/core';
 import { PilotService } from '../../services/pilot.service';
+import { SpaceshipService } from '../../../spaceships/services/spaceship.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PilotItemComponent } from '../pilot-item/pilot-item.component';
+import { SpaceshipItemComponent } from '../../../spaceships/components/spaceship-item/spaceship-item.component';
 import { NotificationService } from '../../../common/services/notification.service';
 import { lastValueFrom } from 'rxjs';
 import { Pilot } from '../../types/pilot';
-import { MockedSpaceshipItemComponent, MockedSpaceshipService } from './pilot-assignment.mocks';
 
 @Component({
   selector: 'app-pilot-assignment',
-  // TODO replace with SpaceshipItemComponent
-  imports: [PilotItemComponent, MockedSpaceshipItemComponent],
+  imports: [PilotItemComponent, SpaceshipItemComponent],
   templateUrl: './pilot-assignment.component.html',
   styleUrl: './pilot-assignment.component.scss',
   host: { '[hidden]': '!assignmentVisible()' }
 })
 export class PilotAssignmentComponent {
-  // TODO replace with SpaceshipService
-  private spaceshipService = inject(MockedSpaceshipService);
+  private spaceshipService = inject(SpaceshipService);
   private pilotService = inject(PilotService);
   private notificationService = inject(NotificationService);
 
