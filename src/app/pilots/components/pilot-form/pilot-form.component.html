@@ -9,11 +9,20 @@
     <div class="form-field">
       <label>Imię:</label>
       <input type="text" [formField]="form.firstName">
+      @for (error of form.firstName().errors(); track error.kind) {
+        <div class="error">{{ error.message }}</div>
+      }
     </div>
 
     <div class="form-field">
       <label>Nazwisko:</label>
       <input type="text" [formField]="form.lastName">
+      @if (form.lastName().pending()) {
+        <div class="info">Sprawdzanie...</div>
+      }
+      @for (error of form.lastName().errors(); track error.kind) {
+        <div class="error">{{ error.message }}</div>
+      }
     </div>
 
     <div class="form-field">
