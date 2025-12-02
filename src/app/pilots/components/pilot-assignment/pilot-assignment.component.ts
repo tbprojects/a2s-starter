@@ -62,6 +62,6 @@ export class PilotAssignmentComponent {
 
   private async reloadData() {
     await lastValueFrom(this.pilotService.getPilots());
-    await this.spaceshipService.getSpaceships();
+    this.spaceshipService.reloadSpaceships();
   }
 }

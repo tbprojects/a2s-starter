@@ -1,10 +1,51 @@
 <div class="header">
   <h2>Statki kosmiczne ({{spaceshipsCount()}})</h2>
+
+  <span>Widok</span>
+  <button (click)="altView.set(!altView())" [class.active]="altView()">
+    alternatywny
+  </button>
+
+  <span>Sortowanie</span>
+  @let sortOptions = ['', 'id', 'health'];
+  @for (option of sortOptions; track option) {
+    <button
+      routerLink
+      [class.active]="sort() === option"
+      [queryParams]="{sort: option, page: 1}"
+      queryParamsHandling="merge"
+    >
+      {{option || 'default'}}
+    </button>
+  }
+
+  <span>Wyniki na stronę</span>
+  @let perPageOptions = [1, 3, 5];
+  @for (option of perPageOptions; track option) {
+    <button
+      routerLink
+      [class.active]="perPage() === option"
+      [queryParams]="{perPage: option, page: 1}"
+      queryParamsHandling="merge"
+    >
+      {{option}}
+    </button>
+  }
+
+  <span>Strona</span>
+  <button routerLink [disabled]="page() === 1" [queryParams]="{page: page() - 1}" queryParamsHandling="merge">«</button>
+  <button class="active">{{page()}}</button>
+  <button routerLink [disabled]="spaceshipsCount() === 0" [queryParams]="{page: page() + 1}" queryParamsHandling="merge">»</button>
+
+  @switch (status()) {
+    @case('loading') { <span class="status">Trwa ładowanie...</span> }
+    @case('error') { <span class="status red">Wystąpił błąd</span> }
+  }
 </div>
 
 <div class="list">
   @for (spaceship of spaceships(); track spaceship.id) {
-    <app-spaceship-item selectable [spaceship]="spaceship" (change)="updateSpaceship(spaceship, $event)" (delete)="deleteSpaceship(spaceship)" class="card"/>
+    <app-spaceship-item selectable [class.alt]="altView()" [spaceship]="spaceship" (change)="updateSpaceship(spaceship, $event)" (delete)="deleteSpaceship(spaceship)" class="card"/>
   }
   <app-spaceship-production (produce)="produceSpaceships($event)" class="card" [class.producing]="producing()"/>
 </div>

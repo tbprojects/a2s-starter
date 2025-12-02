@@ -1,7 +1,6 @@
-import { computed, inject, Service, signal } from '@angular/core';
+import { computed, effect, inject, Service, linkedSignal, resource, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Spaceship } from '../types/spaceship';
-import { copyWithDelete, copyWithPush, copyWithUpdate } from '../../common/utils/copy-with.utils';
 import { SpaceshipProduction } from '../types/spaceship-production';
 import { interval, lastValueFrom, switchMap, take, tap, toArray } from 'rxjs';
 
@@ -9,9 +8,45 @@ import { interval, lastValueFrom, switchMap, take, tap, toArray } from 'rxjs';
 export class SpaceshipService {
   private httpClient = inject(HttpClient);
 
-  selectedSpaceshipId = signal<string>('');
+  sort = signal<string | null>(null);
 
-  spaceships = signal<Spaceship[]>([]);
+  page = signal<number | null>(null);
+
+  perPage = signal<number | null>(null);
+
+  altView = signal<boolean>(window.localStorage?.getItem('altView') === 'true');
+
+  constructor() {
+    effect(() => window.localStorage?.setItem('altView', this.altView().toString()));
+  }
+
+
+  spaceshipsResource = resource({
+    params: () => {
+      const sort = this.sort();
+      const page = this.page();
+      const perPage = this.perPage();
+      if (sort == null || page == null || perPage == null) {
+        return undefined; // returned undefined does not trigger loader
+      }
+      return { sort, page, perPage };
+    },
+    loader: ({params}) => this.getSpaceships({
+      _sort: params.sort,
+      _start: Math.max(0, (params.page - 1) * params.perPage),
+      _end: Math.max(0, params.page * params.perPage)
+    }),
+    defaultValue: []
+  });
+
+  spaceships = computed(() => this.spaceshipsResource.error() ? [] : this.spaceshipsResource.value());
+
+  selectedSpaceshipId = linkedSignal({
+    source: this.spaceships,
+    computation: (spaceships, previous) => spaceships.find(({id}) => previous?.value === id)?.id ?? ''
+  });
+
+  status = this.spaceshipsResource.status;
 
   spaceshipsCount = computed(() => this.spaceships().length);
 
@@ -23,12 +58,13 @@ export class SpaceshipService {
     this.selectedSpaceshipId.set(id);
   }
 
-  async getSpaceships(): Promise<Spaceship[]> {
-    const params = {_embed: 'pilots'};
-    const loadedSpaceships = await lastValueFrom(this.httpClient.get<Spaceship[]>('/api/spaceships', {params}));
-    this.spaceships.set(loadedSpaceships);
+  reloadSpaceships() {
+    this.spaceshipsResource.reload();
+  }
 
-    return loadedSpaceships;
+  async getSpaceships(queryParams: {[s: string]: any} = {}): Promise<Spaceship[]> {
+    const params = {_embed: 'pilots', ...queryParams};
+    return await lastValueFrom(this.httpClient.get<Spaceship[]>('/api/spaceships', {params}));
   }
 
   async getSpaceship(id: string): Promise<Spaceship> {
@@ -53,7 +89,7 @@ export class SpaceshipService {
 
   async createSpaceship(spaceship: Omit<Spaceship, 'id'>): Promise<Spaceship> {
     const createdSpaceship = await lastValueFrom(this.httpClient.post<Spaceship>(`/api/spaceships`, spaceship));
-    this.spaceships.update((ships) => copyWithPush(ships, createdSpaceship));
+    this.reloadSpaceships();
 
     return createdSpaceship;
   }
@@ -62,13 +98,13 @@ export class SpaceshipService {
     const id = spaceship.id;
     await lastValueFrom(this.httpClient.patch<Spaceship>(`/api/spaceships/${id}`, changes));
     const updatedSpaceship = await this.getSpaceship(id);
-    this.spaceships.update((ships) => copyWithUpdate(ships, updatedSpaceship))
+    this.reloadSpaceships();
 
     return updatedSpaceship;
   }
 
   async deleteSpaceship(id: string): Promise<void> {
     await lastValueFrom(this.httpClient.delete<void>(`/api/spaceships/${id}`));
-    this.spaceships.update((ships) => copyWithDelete(ships, id));
+    this.reloadSpaceships();
   }
 }

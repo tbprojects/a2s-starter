@@ -30,3 +30,24 @@
     text-align: center;
   }
 }
+
+:host(.alt) {
+  width: 100%;
+
+  .health {
+    width: 100px;
+  }
+
+  > div:last-of-type {
+    background: rgba(0,0,0,0.6);
+    padding: 10px 20px;
+    flex: auto;
+  }
+
+  > div,
+  .pilots > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
