@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "api": "json-server api/db.json --port 9020 --static api/public",
-    "reset-db": "curl https://bitbucket.org/tbprojects/a2s-starter/raw/master/api/db.json > api/db.json"
+    "reset-db": "curl -fsSL https://raw.githubusercontent.com/tbprojects/a2s-starter/master/api/db.json -o api/db.json.tmp && mv api/db.json.tmp api/db.json"
   },
   "private": true,
   "dependencies": {
